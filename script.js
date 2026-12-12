@@ -1,3 +1,4 @@
+// Obaid Bin-Mahfoudh - Final (Capstone) Lab Project
 /* =========================================================================
    Mini Store — STARTER FILES
    Web Development I — Capstone Project
@@ -73,7 +74,23 @@ const cart = {
    */
   addItem(product) {
     // TODO: your code here
+    // Check if item already exists and add to that count if so
+    const existingItem = this.items.find((i) => i.id === product.id);
+    if (existingItem) {
+      existingItem.quantity += 1;
+      
+    } else {
+      //Otherwise add item to items list
+      this.items.push({
+        id: product.id,
+        name: product.name,
+        price: effectivePrice(product),
+        quantity: 1,
+      });
+    }
+    this.render();
   },
+  
 
   /**
    * TODO 2: Decrease a cart item's quantity by 1.
