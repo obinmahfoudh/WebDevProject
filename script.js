@@ -108,7 +108,21 @@ const cart = {
    */
   decreaseItem(id) {
     // TODO: your code here
-  },
+
+    const existingItem = this.items.find((i) => i.id === id);
+    // Check if item exists, if not print message and do nothing
+    if (!existingItem) {
+      console.warn(`Item with id ${id} not found in cart.`);
+      return;
+    }
+    // If item does exist then reduce quantity
+    existingItem.quantity -= 1;
+    // If item quantity is already 0 then remove it from items list by filtering it out
+    if (existingItem.quantity <= 0) {
+      this.items = this.items.filter((i) => i.id !== id);
+    }
+    this.render();
+    },
 
   /**
    * TODO 3: Remove a cart item completely, regardless of its quantity.
