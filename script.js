@@ -132,6 +132,9 @@ const cart = {
    */
   removeItem(id) {
     // TODO: your code here
+    // Remove item from list by filtering it out. Only add items whose id is not the selected id
+    this.items = this.items.filter((i) => i.id !== id);
+    this.render();
   },
 
   /**
