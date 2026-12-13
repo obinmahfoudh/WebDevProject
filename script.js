@@ -444,7 +444,7 @@ checkoutForm.addEventListener("submit", (event) => {
   //          "checkout-message checkout-success".
   const totalCount = cart.getItemCount();
   const totalCost = cart.getTotal();
-  checkoutMessage.textContent = `Thankls! Your order of ${totalCount} items totaling ${totalCost} has been placed`;
+  checkoutMessage.textContent = `Thanks! Your order of ${totalCount} items totaling ${totalCost} has been placed`;
   checkoutMessage.className = "checkout-message checkout-success";
 
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
