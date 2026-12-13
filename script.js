@@ -148,7 +148,9 @@ const cart = {
    */
   getTotal() {
     // TODO: replace this line
-    return 0;
+    // use reduce to get price for each item and sum them together
+    total = this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    return total;
   },
 
   /**
