@@ -431,6 +431,11 @@ checkoutForm.addEventListener("submit", (event) => {
   //          and return early. This catches empty required fields and a
   //          malformed email automatically, since the inputs already have
   //          type="email" and required attributes in index.html.
+  if (!checkoutForm.checkValidity()){
+    checkoutMessage.textContent = "Please ensure all fields are filled in and valid";
+    checkoutMessage.className = "checkout-message checkout-error";
+    return;
+  }
 
   // TODO 6c: If we get this far, the order is good. Build a success
   //          message using cart.getTotal() and cart.getItemCount(),
