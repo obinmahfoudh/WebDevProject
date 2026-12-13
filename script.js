@@ -450,6 +450,9 @@ checkoutForm.addEventListener("submit", (event) => {
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
   //          reset the form (checkoutForm.reset()) so it's ready for a
   //          fresh order next time.
+  cart.items = [];
+  cart.render();
+  checkoutForm.reset();
 });
 
 /* ---- Kick things off ----------------------------------------------------- */
