@@ -149,7 +149,7 @@ const cart = {
   getTotal() {
     // TODO: replace this line
     // use reduce to get price for each item and sum them together
-    total = this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const total = this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
     return total;
   },
 
@@ -164,7 +164,7 @@ const cart = {
    */
   getItemCount() {
     // TODO: replace this line
-    count = this.items.reduce((sum, i) => sum + i.quantity, 0);
+    const count = this.items.reduce((sum, i) => sum + i.quantity, 0);
     return count;
   },
 
@@ -190,10 +190,14 @@ const checkoutMessage = document.querySelector("#checkout-message");
 /* =========================================================================
    FETCHING REAL PRODUCT DATA — already working, read this to understand it
    ========================================================================= */
+let loadProductsCounter = 0;
+console.log(`Initial loadProductsCounter value: ${loadProductsCounter}`)
 async function loadProducts() {
   // Step 1: tell the visitor something is happening, and clear old content.
   statusMessage.textContent = "Loading products…";
   productGrid.innerHTML = "";
+  loadProductsCounter += 1;
+  console.log(`Load Products called: ${loadProductsCounter}`)
 
   try {
     // Step 2: `await` pauses THIS function only, until the network request
@@ -284,7 +288,11 @@ function getVisibleProducts() {
 /* =========================================================================
    RENDERING PRODUCTS — already working, read this to understand it
    ========================================================================= */
+let renderProductsCounter = 0;
+console.log(`Initial loadRenderProductsCounter value: ${renderProductsCounter}`);
 function renderProducts(list) {
+  renderProductsCounter += 1;
+  console.log(`Render Products called: ${renderProductsCounter}`)
   productGrid.innerHTML = "";
 
   if (list.length === 0) {
@@ -444,7 +452,7 @@ checkoutForm.addEventListener("submit", (event) => {
   //          "checkout-message checkout-success".
   const totalCount = cart.getItemCount();
   const totalCost = cart.getTotal();
-  checkoutMessage.textContent = `Thanks! Your order of ${totalCount} items totaling ${totalCost} has been placed`;
+  checkoutMessage.textContent = `Thanks! Your order of ${totalCount} items totaling $${totalCost} has been placed`;
   checkoutMessage.className = "checkout-message checkout-success";
 
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
